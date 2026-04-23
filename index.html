@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Huda's Birthday</title>
+
+<style>
+
+body{
+margin:0;
+font-family:sans-serif;
+overflow-x:hidden;
+background:linear-gradient(135deg,#ffd6e8,#ffe9c7,#d6f0ff);
+}
+
+/* CENTER PAGE */
+.page{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+/* CARD */
+.card{
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+max-width:750px;
+margin:20px;
+}
+
+/* BUTTON */
+button{
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:#ff6b9c;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* HIDE SECOND PAGE */
+#page2{
+display:none;
+}
+
+/* TEXT */
+p{
+line-height:1.8;
+white-space:pre-line;
+}
+
+/* IMAGES */
+.gallery img{
+width:90%;
+max-width:420px;
+margin:15px;
+border-radius:15px;
+}
+
+/* MIDDLE FINGER RAIN */
+.rain{
+position:fixed;
+top:-50px;
+font-size:28px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-50px);}
+100%{transform:translateY(120vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+<source src="departure-lane.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page">
+
+<div class="card">
+<h1>Happy Birthday Huda</h1>
+
+<button onclick="startSurprise()">Click here for surprise</button>
+
+</div>
+
+</div>
+
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+
+<div class="card">
+
+<h2>Happy Birthday Huda</h2>
+
+<p>
+
+Happy birthday Noor Love you so much jaana You’re the best
+I will be honest I feel lucky to have you When you say Main achi hun na BHAI TUM HOO I just want to say I’m all yours Ho chuki tum ab
+Whenever I achieve some kind of win I always come to you first You’re so khaas for me I thought moving on was easy but trust me I can’t move on and to be honest I don’t want to move on I’m always with you
+Whenever i got some kind of good tea em like NOOR KO BATAUNGA
+I’m your ehsaan mand like itni achi to deserve ni karta tha
+I still pray like ye mujhe haasil kyu nhi
+Sadly we can’t end this now just be with me forever
+i wanna marry you
+Happy birthday HUDA
+
+</p>
+
+<div class="gallery">
+<img src="3B50301B-8809-4AC7-981F-9189A93B6FC3.jpg">
+<img src="IMG_4580.png">
+<img src="IMG_4706.png">
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* SWITCH PAGE + PLAY MUSIC */
+
+function startSurprise(){
+
+document.getElementById("page1").style.display="none";
+document.getElementById("page2").style.display="flex";
+
+document.getElementById("music").play();
+
+startRain();
+}
+
+
+/* MIDDLE FINGER RAIN */
+
+function startRain(){
+
+setInterval(()=>{
+
+let finger=document.createElement("div");
+finger.className="rain";
+finger.innerHTML="🖕";
+
+finger.style.left=Math.random()*100+"vw";
+finger.style.animationDuration=(3+Math.random()*3)+"s";
+
+document.body.appendChild(finger);
+
+setTimeout(()=>finger.remove(),6000);
+
+},200);
+
+}
+
+</script>
+
+</body>
+</html>
